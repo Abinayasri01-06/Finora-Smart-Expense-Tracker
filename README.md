@@ -703,13 +703,13 @@ Additional project documentation is available in the `docs` folder.
 ### Step 1: Clone the Repository
 
 ```bash
-git remote add origin https://github.com/Abinayasri01-06/Finora-Smart-Expense-Tracker.git
+git clone https://github.com/Abinayasri01-06/Finora-Smart-Expense-Tracker.git
 ```
 
 ### Step 2: Navigate to the Backend Folder
 
 ```bash
-cd SmartExpenseTracker/backend
+cd Finora-Smart-Expense-Tracker/backend
 ```
 
 ### Step 3: Create the MySQL Database
@@ -722,15 +722,19 @@ CREATE DATABASE smart_expense_tracker;
 
 ### Step 4: Configure Database Credentials
 
-Update the MySQL connection details in:
+Create `application.properties` inside:
 
-`backend/src/main/resources/application.properties`
+`backend/src/main/resources/`
 
-Configure your database URL, username, and password.
+Configure your MySQL connection details:
+
+- Database URL
+- Database username
+- Database password
 
 ### Step 5: Configure JWT Secret
 
-Configure the `jwt.secret` property securely.
+Configure the `jwt.secret` property with a secure secret key.
 
 Do not expose database passwords or JWT secrets in a public GitHub repository.
 
