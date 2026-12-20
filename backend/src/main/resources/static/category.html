@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Category Management - Finora</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .category-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .category-form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .category-form-card h2 {
+            margin-bottom: 25px;
+            color: #1e293b;
+        }
+
+        .category-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .category-summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            min-height: 140px;
+        }
+
+        .category-summary-card.total {
+            grid-column: 1 / -1;
+            background: #eaf2ff;
+        }
+
+        .category-summary-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .total .category-summary-icon {
+            background: #d5e5ff;
+            color: #2563eb;
+        }
+
+        .income .category-summary-icon {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .expense .category-summary-icon {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .category-summary-card h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .category-summary-card h1 {
+            font-size: 30px;
+            color: #1e293b;
+        }
+
+        .total h1 {
+            color: #1d4ed8;
+            font-size: 36px;
+        }
+
+        .category-section {
+            margin-top: 45px;
+        }
+
+        .category-section h2 {
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .category-table-wrapper {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        .category-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .category-table th,
+        .category-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .category-table th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .category-table td {
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .category-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .category-edit-btn,
+        .category-delete-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .category-edit-btn {
+            background: #eaf2ff;
+            color: #2563eb;
+        }
+
+        .category-delete-btn {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .category-empty {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        .category-type-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .income-badge {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .expense-badge {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        @media (max-width: 768px) {
+            .category-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .category-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .category-summary-card.total {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <h2>Finora</h2>
+
+    <nav>
+        <a href="intex.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="expense.html">Expense</a>
+        <a href="income.html">Income</a>
+        <a href="budget.html">Budget</a>
+        <a href="category.html">Category</a>
+        <a href="reports.html">Reports</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+</header>
+
+<main class="dashboard-container">
+
+    <h1>Category Management</h1>
+
+    <p>Create and manage your income and expense categories</p>
+
+    <div class="category-layout">
+
+        <!-- Add Category Form -->
+
+        <div class="category-form-card">
+
+            <h2>
+                <i class="fa-solid fa-folder-plus"></i>
+                Add Category
+            </h2>
+
+            <form id="categoryForm">
+
+                <div class="form-group">
+
+                    <label>Category Name</label>
+
+                    <input
+                            type="text"
+                            id="name"
+                            placeholder="Food, Travel, Salary..."
+                            required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Description</label>
+
+                    <input
+                            type="text"
+                            id="description"
+                            placeholder="Category description">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="type">Category Type</label>
+
+                    <select id="type" required>
+
+                        <option value="">Select Category Type</option>
+
+                        <option value="INCOME">Income</option>
+
+                        <option value="EXPENSE">Expense</option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Category
+                </button>
+
+                <p id="categoryMessage"></p>
+
+            </form>
+
+        </div>
+
+        <!-- Category Overview Cards -->
+
+        <div class="category-summary">
+
+            <div class="category-summary-card total">
+
+                <div class="category-summary-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <h3>Total Categories</h3>
+
+                <h1 id="totalCategories">0</h1>
+
+            </div>
+
+            <div class="category-summary-card income">
+
+                <div class="category-summary-icon">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+
+                <h3>Income Categories</h3>
+
+                <h1 id="incomeCategories">0</h1>
+
+            </div>
+
+            <div class="category-summary-card expense">
+
+                <div class="category-summary-icon">
+                    <i class="fa-solid fa-arrow-trend-down"></i>
+                </div>
+
+                <h3>Expense Categories</h3>
+
+                <h1 id="expenseCategories">0</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Category List -->
+
+    <section class="category-section">
+
+        <h2>
+            <i class="fa-solid fa-list"></i>
+            Category List
+        </h2>
+
+        <div class="category-table-wrapper">
+
+            <table class="category-table">
+
+                <thead>
+                <tr>
+                    <th>Category Name</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody id="categoryList">
+
+                <tr>
+                    <td colspan="4" class="category-empty">
+                        No categories available yet.
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/category.js"></script>
+
+</body>
+</html>

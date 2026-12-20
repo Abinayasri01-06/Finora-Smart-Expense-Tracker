@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Income Management - Finora</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .income-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .income-form-card,
+        .income-summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .income-form-card {
+            width: 100%;
+        }
+
+        .income-form-card h2 {
+            margin-bottom: 20px;
+        }
+
+        .income-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .income-summary-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-height: 105px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .income-summary-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .income-summary-card.total {
+            background: linear-gradient(135deg, #5145e8, #7965ff);
+            color: white;
+        }
+
+        .income-summary-card.month {
+            background: linear-gradient(135deg, #dcfce7, #c4f1d4);
+            color: #166534;
+        }
+
+        .income-summary-card.transactions {
+            background: linear-gradient(135deg, #fff0df, #ffe2c5);
+            color: #9a4b12;
+        }
+
+        .summary-icon {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            background: rgba(255,255,255,0.35);
+        }
+
+        .total .summary-icon {
+            color: white;
+        }
+
+        .month .summary-icon {
+            color: #16a34a;
+        }
+
+        .transactions .summary-icon {
+            color: #ea580c;
+        }
+
+        .income-summary-card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .income-summary-card h2 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .card-decoration {
+            font-size: 35px;
+            margin-left: auto;
+            opacity: 0.35;
+            padding-right: 5px;
+        }
+
+        .income-illustration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            padding: 12px;
+            color: #e9a323;
+        }
+
+        .income-illustration i {
+            font-size: 42px;
+        }
+
+        .income-illustration i:nth-child(2) {
+            font-size: 60px;
+            color: #16a34a;
+        }
+
+        .income-illustration i:nth-child(3) {
+            color: #16a34a;
+        }
+
+        .income-list-section {
+            margin-top: 40px;
+        }
+
+        .income-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .income-list-header h2 {
+            margin: 0;
+        }
+
+        .download-pdf-btn {
+            background: #6254e8;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .download-pdf-btn:hover {
+            background: #493bd1;
+            transform: translateY(-2px);
+        }
+
+        .income-list-section table {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .income-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .income-summary {
+                margin-top: 0;
+            }
+
+            .income-summary-card {
+                padding: 20px;
+            }
+
+            .income-illustration {
+                padding: 5px;
+            }
+
+            .income-list-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <h2>Finora</h2>
+
+    <nav>
+        <a href="intex.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="expense.html">Expense</a>
+        <a href="income.html">Income</a>
+        <a href="budget.html">Budget</a>
+        <a href="category.html">Category</a>
+        <a href="reports.html">Reports</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+</header>
+
+<main class="dashboard-container">
+
+    <h1>Income Management</h1>
+
+    <p>Add and manage your income</p>
+
+    <div class="income-layout">
+
+        <!-- Add Income Form -->
+
+        <div class="income-form-card">
+
+            <h2>
+                <i class="fa-solid fa-circle-plus"
+                   style="color:#6254e8;"></i>
+                Add Income
+            </h2>
+
+            <form id="incomeForm">
+
+                <div class="form-group">
+
+                    <label for="amount">Amount</label>
+
+                    <input
+                            type="number"
+                            id="amount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="source">Income Source</label>
+
+                    <input
+                            type="text"
+                            id="source"
+                            placeholder="Salary, Business..."
+                            required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="categoryId">Income Category</label>
+
+                    <select id="categoryId" required>
+
+                        <option value="">
+                            Select Income Category
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="description">Description</label>
+
+                    <input
+                            type="text"
+                            id="description"
+                            placeholder="Enter description">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="incomeDate">Income Date</label>
+
+                    <input
+                            type="date"
+                            id="incomeDate"
+                            required>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Income
+
+                </button>
+
+                <p id="incomeMessage"></p>
+
+            </form>
+
+        </div>
+
+        <!-- Income Summary Cards -->
+
+        <div class="income-summary">
+
+            <div class="income-summary-card total">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <div>
+                    <h3>Total Income</h3>
+                    <h2 id="totalIncome">₹0.00</h2>
+                </div>
+
+                <i class="fa-solid fa-chart-column card-decoration"></i>
+
+            </div>
+
+            <div class="income-summary-card month">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+
+                <div>
+                    <h3>This Month Income</h3>
+                    <h2 id="thisMonthIncome">₹0.00</h2>
+                </div>
+
+            </div>
+
+            <div class="income-summary-card transactions">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+
+                <div>
+                    <h3>Income Transactions</h3>
+                    <h2 id="incomeTransactions">0</h2>
+                </div>
+
+            </div>
+
+            <div class="income-illustration">
+
+                <i class="fa-solid fa-coins"></i>
+
+                <i class="fa-solid fa-sack-dollar"></i>
+
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Income List -->
+
+    <div class="income-list-section">
+
+        <div class="income-list-header">
+
+            <h2>
+                <i class="fa-solid fa-list"
+                   style="color:#6254e8;"></i>
+                Income List
+            </h2>
+
+            <button
+                    type="button"
+                    id="downloadIncomePdfBtn"
+                    class="download-pdf-btn">
+
+                <i class="fa-solid fa-file-pdf"></i>
+                Download PDF
+
+            </button>
+
+        </div>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Amount</th>
+                <th>Source</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody id="incomeList"></tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<!-- PDF Libraries -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+
+<script src="js/income.js"></script>
+
+</body>
+</html>

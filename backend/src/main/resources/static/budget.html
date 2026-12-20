@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Budget Management - Finora</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .budget-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 30px;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .budget-form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .budget-form-card h2 {
+            margin-bottom: 25px;
+            color: #1e293b;
+        }
+
+        .budget-overview {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .budget-summary-card {
+            position: relative;
+            overflow: hidden;
+            padding: 22px;
+            border-radius: 15px;
+            min-height: 145px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .budget-summary-card h4 {
+            font-size: 14px;
+            color: #64748b;
+            margin: 15px 0 8px;
+            font-weight: 500;
+        }
+
+        .budget-summary-card h2 {
+            font-size: 23px;
+            color: #1e293b;
+        }
+
+        .budget-summary-card .summary-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 19px;
+        }
+
+        .budget-blue {
+            background: #eaf2ff;
+        }
+
+        .budget-blue .summary-icon {
+            background: #d5e5ff;
+            color: #2563eb;
+        }
+
+        .budget-orange {
+            background: #fff1e8;
+        }
+
+        .budget-orange .summary-icon {
+            background: #ffe0cc;
+            color: #ea580c;
+        }
+
+        .budget-green {
+            background: #eaf8ef;
+        }
+
+        .budget-green .summary-icon {
+            background: #d1f2dc;
+            color: #16a34a;
+        }
+
+        .budget-purple {
+            background: #f3edff;
+        }
+
+        .budget-purple .summary-icon {
+            background: #e5d9ff;
+            color: #7c3aed;
+        }
+
+        .budget-progress-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .budget-progress-card h3 {
+            margin-bottom: 18px;
+            color: #1e293b;
+        }
+
+        .progress-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .budget-progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        #budgetProgressBar {
+            width: 0%;
+            height: 100%;
+            background: #3b82f6;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        #budgetPercentage {
+            display: block;
+            text-align: right;
+            margin-top: 10px;
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .budget-list-section {
+            margin-top: 45px;
+        }
+
+        .budget-list-section h2 {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .budget-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .budget-overview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .budget-overview {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <h2>Finora</h2>
+
+    <nav>
+        <a href="intex.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="expense.html">Expense</a>
+        <a href="income.html">Income</a>
+        <a href="budget.html">Budget</a>
+        <a href="category.html">Category</a>
+        <a href="reports.html">Reports</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+</header>
+
+<main class="dashboard-container">
+
+    <h1>Budget Management</h1>
+
+    <p>Set and monitor your monthly budget</p>
+
+    <div class="budget-layout">
+
+        <!-- Add Budget Form -->
+
+        <div class="budget-form-card">
+
+            <h2>
+                <i class="fa-solid fa-wallet"></i>
+                Add Budget
+            </h2>
+
+            <form id="budgetForm">
+
+                <div class="form-group">
+
+                    <label>Budget Amount</label>
+
+                    <input
+                            type="number"
+                            id="amount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter budget amount"
+                            required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Month</label>
+
+                    <select id="month" required>
+
+                        <option value="">Select Month</option>
+                        <option value="JANUARY">January</option>
+                        <option value="FEBRUARY">February</option>
+                        <option value="MARCH">March</option>
+                        <option value="APRIL">April</option>
+                        <option value="MAY">May</option>
+                        <option value="JUNE">June</option>
+                        <option value="JULY">July</option>
+                        <option value="AUGUST">August</option>
+                        <option value="SEPTEMBER">September</option>
+                        <option value="OCTOBER">October</option>
+                        <option value="NOVEMBER">November</option>
+                        <option value="DECEMBER">December</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Year</label>
+
+                    <input
+                            type="number"
+                            id="year"
+                            min="1900"
+                            placeholder="Enter year"
+                            required>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Save Budget
+                </button>
+
+                <p id="budgetMessage"></p>
+
+            </form>
+
+        </div>
+
+
+        <!-- Budget Overview -->
+
+        <div>
+
+            <div class="budget-overview">
+
+                <div class="budget-summary-card budget-blue">
+
+                    <div class="summary-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <h4>Total Monthly Budget</h4>
+
+                    <h2 id="totalBudget">₹0.00</h2>
+
+                </div>
+
+
+                <div class="budget-summary-card budget-orange">
+
+                    <div class="summary-icon">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+
+                    <h4>Total Spent</h4>
+
+                    <h2 id="totalSpent">₹0.00</h2>
+
+                </div>
+
+
+                <div class="budget-summary-card budget-green">
+
+                    <div class="summary-icon">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                    </div>
+
+                    <h4>Remaining Budget</h4>
+
+                    <h2 id="remainingBudget">₹0.00</h2>
+
+                </div>
+
+
+                <div class="budget-summary-card budget-purple">
+
+                    <div class="summary-icon">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <h4>Budget Month</h4>
+
+                    <h2 id="budgetMonth">--</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- Budget Progress -->
+
+            <div class="budget-progress-card">
+
+                <h3>
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Budget Usage
+                </h3>
+
+                <div class="progress-details">
+
+                    <span id="spentAmount">₹0.00 spent</span>
+
+                    <span id="remainingAmount">₹0.00 remaining</span>
+
+                </div>
+
+                <div class="budget-progress-track">
+
+                    <div id="budgetProgressBar"></div>
+
+                </div>
+
+                <span id="budgetPercentage">0% Used</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Budget List -->
+
+    <div class="budget-list-section">
+
+        <h2>
+            <i class="fa-solid fa-list"></i>
+            Budget List
+        </h2>
+
+        <table>
+
+            <thead>
+
+            <tr>
+                <th>Amount</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Total Expense</th>
+                <th>Remaining</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            </thead>
+
+            <tbody id="budgetList"></tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<script src="js/budget.js"></script>
+
+</body>
+</html>

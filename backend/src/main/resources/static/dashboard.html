@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Finora</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .recent-transaction-section {
+            margin-top: 35px;
+            overflow-x: auto;
+        }
+
+        .recent-transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .recent-transaction-header h2 {
+            margin: 0;
+        }
+
+        .pdf-download-btn {
+            background: #0d9b70;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .pdf-download-btn:hover {
+            background: #087b59;
+        }
+
+        .recent-transaction-section table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .recent-transaction-section th,
+        .recent-transaction-section td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .transaction-date-heading td {
+            background: #f1f5f9;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        @media (max-width: 600px) {
+            .recent-transaction-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <h2>Finora</h2>
+
+    <nav>
+        <a href="intex.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="expense.html">Expense</a>
+        <a href="income.html">Income</a>
+        <a href="budget.html">Budget</a>
+        <a href="category.html">Category</a>
+        <a href="reports.html">Reports</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+</header>
+
+<main class="dashboard-container">
+
+    <h1>Dashboard</h1>
+
+    <p>Welcome to your Finora Expense Tracker</p>
+
+    <!-- DASHBOARD CARDS -->
+    <section class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <h3>Total Income</h3>
+            <h2 id="totalIncome">₹0.00</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Expense</h3>
+            <h2 id="totalExpense">₹0.00</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Balance</h3>
+            <h2 id="balance">₹0.00</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Top Spending Category</h3>
+            <h2 id="topCategory">-</h2>
+        </div>
+
+    </section>
+
+    <!-- RECENT TRANSACTIONS -->
+    <section class="recent-transaction-section">
+
+        <div class="recent-transaction-header">
+
+            <h2>Recent Transactions</h2>
+
+            <button type="button"
+                    id="downloadDashboardPdfBtn"
+                    class="pdf-download-btn">
+                Download PDF
+            </button>
+
+        </div>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Description</th>
+                <th>Category</th>
+            </tr>
+            </thead>
+
+            <tbody id="recentTransactions">
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+<!-- PDF LIBRARIES -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

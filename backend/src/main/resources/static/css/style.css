@@ -1,0 +1,2298 @@
+
+/* ==========================================
+   FINORA - PROFESSIONAL WEBSITE THEME
+   Navy Blue + Emerald Green + White
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8fafc;
+    color: #092b43;
+    min-height: 100vh;
+}
+
+a {
+    transition: 0.3s ease;
+}
+
+button {
+    transition: 0.3s ease;
+}
+
+
+/* ==========================================
+   COMMON NAVIGATION BAR
+========================================== */
+
+.navbar {
+    width: 100%;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #092b43;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.navbar h2 {
+    color: #24d795;
+    font-size: 24px;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navbar nav a:hover {
+    color: #24d795;
+}
+
+
+/* ==========================================
+   FINORA HOME PAGE NAVIGATION
+========================================== */
+
+.finora-navbar {
+    background: #092b43;
+    color: white;
+    min-height: 76px;
+    padding: 12px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.finora-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.logo-mark {
+    background: #0aaf70;
+    color: white;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.finora-logo strong {
+    display: block;
+    font-size: 25px;
+}
+
+.finora-logo small {
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.finora-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.finora-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.finora-nav a:hover,
+.finora-nav a.active {
+    color: #24d795;
+}
+
+.finora-nav .nav-register {
+    background: #0aaf70;
+    padding: 11px 22px;
+    border-radius: 6px;
+    color: white;
+}
+
+
+/* ==========================================
+   HOME PAGE - HERO
+========================================== */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #f0f8f4, #e2f2eb);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    color: #092b43;
+    margin-bottom: 22px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #526477;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #07945e;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #06764c;
+}
+
+.btn-secondary {
+    background: white;
+    color: #092b43;
+    border: 1px solid #092b43;
+}
+
+.btn-secondary:hover {
+    background: #eaf5ef;
+}
+
+
+/* ==========================================
+   FINORA HERO SECTION
+========================================== */
+
+.finora-hero {
+    background: linear-gradient(110deg, #f8fbfd, #e6f5ee);
+    padding: 75px 8%;
+    min-height: 410px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-label,
+.about-label,
+.section-heading span {
+    color: #07945e;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.hero-text h1 {
+    color: #092b43;
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+.hero-text h1 span {
+    color: #07945e;
+}
+
+.hero-text > p {
+    color: #526477;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.finora-primary-btn,
+.finora-outline-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.finora-primary-btn {
+    background: #07945e;
+    color: white;
+}
+
+.finora-primary-btn:hover {
+    background: #06764c;
+}
+
+.finora-outline-btn {
+    color: #092b43;
+    border: 1px solid #092b43;
+    background: white;
+}
+
+.hero-text .hero-note {
+    font-size: 12px;
+    margin-top: 25px;
+    color: #718096;
+}
+
+
+/* ==========================================
+   HERO DASHBOARD PREVIEW
+========================================== */
+
+.hero-dashboard {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(9,43,67,0.12);
+    border: 1px solid #e2eee9;
+}
+
+.mockup-top {
+    display: flex;
+    justify-content: space-between;
+    color: #092b43;
+    margin-bottom: 20px;
+}
+
+.mockup-top strong {
+    font-size: 22px;
+    color: #07945e;
+}
+
+.mockup-top span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.mockup-balance {
+    background: #092b43;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.mockup-balance small,
+.mockup-balance span {
+    display: block;
+    color: #d1e5dd;
+}
+
+.mockup-balance h2 {
+    margin: 8px 0 15px;
+    font-size: 30px;
+}
+
+.mockup-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.mockup-stats div {
+    background: #f1f8f5;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+.mockup-stats small,
+.mockup-stats strong {
+    display: block;
+}
+
+.mockup-stats small {
+    color: #64748b;
+    margin-bottom: 7px;
+}
+
+.mockup-stats strong {
+    color: #092b43;
+}
+
+.mockup-chart,
+.graph-bars {
+    height: 110px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 15px;
+    border-bottom: 1px solid #dbe7e2;
+    padding: 10px 15px 0;
+    margin-top: 20px;
+}
+
+.mockup-chart span,
+.graph-bars span {
+    width: 12%;
+    background: #0aaf70;
+    border-radius: 5px 5px 0 0;
+}
+
+.mockup-caption {
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   HOME PAGE FEATURES
+========================================== */
+
+.finora-features,
+.why-finora {
+    padding: 75px 7%;
+    background: white;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    color: #092b43;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #64748b;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.finora-feature-card {
+    background: white;
+    border: 1px solid #e4eee9;
+    border-radius: 9px;
+    padding: 27px;
+    box-shadow: 0 5px 20px rgba(9,43,67,0.05);
+    transition: 0.25s;
+}
+
+.finora-feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #0aaf70;
+    box-shadow: 0 10px 25px rgba(9,43,67,0.1);
+}
+
+.feature-number {
+    color: #07945e;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.finora-feature-card h3 {
+    color: #092b43;
+    margin-bottom: 12px;
+}
+
+.finora-feature-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   ABOUT AND DASHBOARD PREVIEW
+========================================== */
+
+.finora-about {
+    padding: 75px 7%;
+    background: #f0f8f4;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-dashboard {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(9,43,67,0.08);
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    color: #092b43;
+    margin-bottom: 20px;
+}
+
+.preview-header span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.preview-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.preview-cards div {
+    background: #f0f8f4;
+    padding: 14px 8px;
+    border-radius: 6px;
+}
+
+.preview-cards small {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.preview-cards h3 {
+    font-size: 15px;
+    color: #07945e;
+    margin-top: 8px;
+}
+
+.graph-heading {
+    color: #092b43;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.about-content h2 {
+    color: #092b43;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.about-content p {
+    color: #526477;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   WHY FINORA
+========================================== */
+
+.why-finora {
+    background: white;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.why-grid div {
+    padding: 25px 15px;
+    border-right: 1px solid #e2eee9;
+}
+
+.why-grid h3 {
+    color: #07945e;
+    margin-bottom: 12px;
+}
+
+.why-grid p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   HOME PAGE CALL TO ACTION
+========================================== */
+
+.finora-cta {
+    margin: 30px 7%;
+    padding: 35px;
+    border-radius: 10px;
+    background: #092b43;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.finora-cta h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.finora-cta p {
+    color: #cbd5e1;
+}
+
+.finora-cta a {
+    background: #0aaf70;
+    color: white;
+    padding: 13px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.finora-footer {
+    background: #092b43;
+    color: white;
+    padding: 45px 7% 15px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-brand h2 {
+    color: #24d795;
+    font-size: 27px;
+}
+
+.footer-brand p,
+.footer-contact p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: #24d795;
+}
+
+.footer-bottom {
+    border-top: 1px solid #29465b;
+    text-align: center;
+    padding-top: 20px;
+    margin-top: 35px;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   LOGIN AND REGISTER PAGES
+========================================== */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #f0f8f4, #e2f2eb);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(9,43,67,0.10);
+    border: 1px solid #e2eee9;
+}
+
+.login-box h1 {
+    text-align: center;
+    color: #092b43;
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+.login-box > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 15px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #07945e;
+    box-shadow: 0 0 0 3px rgba(7,148,94,0.08);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #07945e;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #06764c;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #475569;
+}
+
+.register-link a,
+.back-home {
+    color: #07945e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#loginMessage,
+#registerMessage {
+    text-align: center;
+    margin-top: 12px;
+}
+
+
+/* ==========================================
+   FINORA - PROFESSIONAL WEBSITE THEME
+   Navy Blue + Emerald Green + White
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8fafc;
+    color: #092b43;
+    min-height: 100vh;
+}
+
+a {
+    transition: 0.3s ease;
+}
+
+button {
+    transition: 0.3s ease;
+}
+
+
+/* ==========================================
+   COMMON NAVIGATION BAR
+========================================== */
+
+.navbar {
+    width: 100%;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #092b43;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.navbar h2 {
+    color: #24d795;
+    font-size: 24px;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navbar nav a:hover {
+    color: #24d795;
+}
+
+
+/* ==========================================
+   FINORA HOME PAGE NAVIGATION
+========================================== */
+
+.finora-navbar {
+    background: #092b43;
+    color: white;
+    min-height: 76px;
+    padding: 12px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.finora-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.logo-mark {
+    background: #0aaf70;
+    color: white;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.finora-logo strong {
+    display: block;
+    font-size: 25px;
+}
+
+.finora-logo small {
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.finora-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.finora-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.finora-nav a:hover,
+.finora-nav a.active {
+    color: #24d795;
+}
+
+.finora-nav .nav-register {
+    background: #0aaf70;
+    padding: 11px 22px;
+    border-radius: 6px;
+    color: white;
+}
+
+
+/* ==========================================
+   HOME PAGE - HERO
+========================================== */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #f0f8f4, #e2f2eb);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    color: #092b43;
+    margin-bottom: 22px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #526477;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #07945e;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #06764c;
+}
+
+.btn-secondary {
+    background: white;
+    color: #092b43;
+    border: 1px solid #092b43;
+}
+
+.btn-secondary:hover {
+    background: #eaf5ef;
+}
+
+
+/* ==========================================
+   FINORA HERO SECTION
+========================================== */
+
+.finora-hero {
+    background: linear-gradient(110deg, #f8fbfd, #e6f5ee);
+    padding: 75px 8%;
+    min-height: 410px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-label,
+.about-label,
+.section-heading span {
+    color: #07945e;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.hero-text h1 {
+    color: #092b43;
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+.hero-text h1 span {
+    color: #07945e;
+}
+
+.hero-text > p {
+    color: #526477;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.finora-primary-btn,
+.finora-outline-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.finora-primary-btn {
+    background: #07945e;
+    color: white;
+}
+
+.finora-primary-btn:hover {
+    background: #06764c;
+}
+
+.finora-outline-btn {
+    color: #092b43;
+    border: 1px solid #092b43;
+    background: white;
+}
+
+.hero-text .hero-note {
+    font-size: 12px;
+    margin-top: 25px;
+    color: #718096;
+}
+
+
+/* ==========================================
+   HERO DASHBOARD PREVIEW
+========================================== */
+
+.hero-dashboard {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(9,43,67,0.12);
+    border: 1px solid #e2eee9;
+}
+
+.mockup-top {
+    display: flex;
+    justify-content: space-between;
+    color: #092b43;
+    margin-bottom: 20px;
+}
+
+.mockup-top strong {
+    font-size: 22px;
+    color: #07945e;
+}
+
+.mockup-top span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.mockup-balance {
+    background: #092b43;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.mockup-balance small,
+.mockup-balance span {
+    display: block;
+    color: #d1e5dd;
+}
+
+.mockup-balance h2 {
+    margin: 8px 0 15px;
+    font-size: 30px;
+}
+
+.mockup-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.mockup-stats div {
+    background: #f1f8f5;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+.mockup-stats small,
+.mockup-stats strong {
+    display: block;
+}
+
+.mockup-stats small {
+    color: #64748b;
+    margin-bottom: 7px;
+}
+
+.mockup-stats strong {
+    color: #092b43;
+}
+
+.mockup-chart,
+.graph-bars {
+    height: 110px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 15px;
+    border-bottom: 1px solid #dbe7e2;
+    padding: 10px 15px 0;
+    margin-top: 20px;
+}
+
+.mockup-chart span,
+.graph-bars span {
+    width: 12%;
+    background: #0aaf70;
+    border-radius: 5px 5px 0 0;
+}
+
+.mockup-caption {
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   HOME PAGE FEATURES
+========================================== */
+
+.finora-features,
+.why-finora {
+    padding: 75px 7%;
+    background: white;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    color: #092b43;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #64748b;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.finora-feature-card {
+    background: white;
+    border: 1px solid #e4eee9;
+    border-radius: 9px;
+    padding: 27px;
+    box-shadow: 0 5px 20px rgba(9,43,67,0.05);
+    transition: 0.25s;
+}
+
+.finora-feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #0aaf70;
+    box-shadow: 0 10px 25px rgba(9,43,67,0.1);
+}
+
+.feature-number {
+    color: #07945e;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.finora-feature-card h3 {
+    color: #092b43;
+    margin-bottom: 12px;
+}
+
+.finora-feature-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   ABOUT AND DASHBOARD PREVIEW
+========================================== */
+
+.finora-about {
+    padding: 75px 7%;
+    background: #f0f8f4;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-dashboard {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(9,43,67,0.08);
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    color: #092b43;
+    margin-bottom: 20px;
+}
+
+.preview-header span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.preview-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.preview-cards div {
+    background: #f0f8f4;
+    padding: 14px 8px;
+    border-radius: 6px;
+}
+
+.preview-cards small {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.preview-cards h3 {
+    font-size: 15px;
+    color: #07945e;
+    margin-top: 8px;
+}
+
+.graph-heading {
+    color: #092b43;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.about-content h2 {
+    color: #092b43;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.about-content p {
+    color: #526477;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   WHY FINORA
+========================================== */
+
+.why-finora {
+    background: white;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.why-grid div {
+    padding: 25px 15px;
+    border-right: 1px solid #e2eee9;
+}
+
+.why-grid h3 {
+    color: #07945e;
+    margin-bottom: 12px;
+}
+
+.why-grid p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   HOME PAGE CALL TO ACTION
+========================================== */
+
+.finora-cta {
+    margin: 30px 7%;
+    padding: 35px;
+    border-radius: 10px;
+    background: #092b43;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.finora-cta h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.finora-cta p {
+    color: #cbd5e1;
+}
+
+.finora-cta a {
+    background: #0aaf70;
+    color: white;
+    padding: 13px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.finora-footer {
+    background: #092b43;
+    color: white;
+    padding: 45px 7% 15px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-brand h2 {
+    color: #24d795;
+    font-size: 27px;
+}
+
+.footer-brand p,
+.footer-contact p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: #24d795;
+}
+
+.footer-bottom {
+    border-top: 1px solid #29465b;
+    text-align: center;
+    padding-top: 20px;
+    margin-top: 35px;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   LOGIN AND REGISTER PAGES
+========================================== */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #f0f8f4, #e2f2eb);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(9,43,67,0.10);
+    border: 1px solid #e2eee9;
+}
+
+.login-box h1 {
+    text-align: center;
+    color: #092b43;
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+.login-box > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 15px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #07945e;
+    box-shadow: 0 0 0 3px rgba(7,148,94,0.08);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #07945e;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #06764c;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #475569;
+}
+
+.register-link a,
+.back-home {
+    color: #07945e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#loginMessage,
+#registerMessage {
+    text-align: center;
+    margin-top: 12px;
+}
+
+
+/* PASSWORD SHOW / HIDE */
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.password-wrapper .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 5px;
+    z-index: 2;
+}
+
+
+/* ==========================================
+   COMMON DASHBOARD
+========================================== */
+
+.dashboard-container {
+    padding: 40px 7%;
+}
+
+.dashboard-container h1 {
+    color: #092b43;
+    margin-bottom: 10px;
+}
+
+.dashboard-container > p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 30px 0 40px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e2eee9;
+    box-shadow: 0 3px 12px rgba(9,43,67,0.05);
+}
+
+.dashboard-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h2 {
+    color: #07945e;
+    font-size: 25px;
+}
+
+
+/* ==========================================
+   COMMON MODULE PAGE STYLING
+   Expense / Income / Budget / Category / Reports
+========================================== */
+
+.page-container,
+.expense-container,
+.income-container,
+.budget-container,
+.category-container,
+.reports-container {
+    padding: 40px 7%;
+    min-height: 75vh;
+}
+
+.page-container h1,
+.expense-container h1,
+.income-container h1,
+.budget-container h1,
+.category-container h1,
+.reports-container h1 {
+    color: #092b43;
+    margin-bottom: 12px;
+}
+
+.page-container > p,
+.expense-container > p,
+.income-container > p,
+.budget-container > p,
+.category-container > p,
+.reports-container > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.content-card,
+.form-card,
+.table-card {
+    background: white;
+    padding: 25px;
+    margin: 22px 0;
+    border: 1px solid #e2eee9;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(9,43,67,0.05);
+}
+
+
+/* ==========================================
+   EXPENSE FORM
+========================================== */
+
+#expenseForm,
+#incomeForm,
+#budgetForm,
+#categoryForm {
+    margin-top: 20px;
+}
+
+#expenseForm input,
+#expenseForm select,
+#incomeForm input,
+#incomeForm select,
+#budgetForm input,
+#budgetForm select,
+#categoryForm input,
+#categoryForm select,
+#categoryForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+    margin-bottom: 14px;
+}
+
+#expenseForm input:focus,
+#expenseForm select:focus,
+#incomeForm input:focus,
+#incomeForm select:focus,
+#budgetForm input:focus,
+#budgetForm select:focus,
+#categoryForm input:focus,
+#categoryForm select:focus {
+    outline: none;
+    border-color: #07945e;
+}
+
+#expenseMessage,
+#incomeMessage,
+#budgetMessage,
+#categoryMessage,
+#reportMessage {
+    text-align: center;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   COMMON BUTTONS
+========================================== */
+
+button,
+input[type="submit"] {
+    cursor: pointer;
+}
+
+.action-btn,
+.submit-btn {
+    background: #07945e;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.action-btn:hover,
+.submit-btn:hover {
+    background: #06764c;
+}
+
+.delete-btn,
+#expenseList button,
+#incomeList button,
+#budgetList button,
+#categoryList button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+}
+
+.delete-btn:hover,
+#expenseList button:hover,
+#incomeList button:hover,
+#budgetList button:hover,
+#categoryList button:hover {
+    background: #b91c1c;
+}
+
+
+/* ==========================================
+   TABLES
+========================================== */
+
+.dashboard-container table,
+#expenseList table,
+#incomeList table,
+#budgetList table,
+#categoryList table,
+#reportResult table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dashboard-container th,
+.dashboard-container td,
+#expenseList th,
+#expenseList td,
+#incomeList th,
+#incomeList td,
+#budgetList th,
+#budgetList td,
+#categoryList th,
+#categoryList td,
+#reportResult th,
+#reportResult td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard-container th,
+#expenseList th,
+#incomeList th,
+#budgetList th,
+#categoryList th,
+#reportResult th {
+    background: #eaf5ef;
+    color: #092b43;
+}
+
+
+/* ==========================================
+   REPORTS AND ANALYTICS
+========================================== */
+
+.report-card {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    border: 1px solid #e2eee9;
+    box-shadow: 0 4px 15px rgba(9,43,67,0.05);
+}
+
+.report-card h3 {
+    color: #092b43;
+    margin-bottom: 12px;
+}
+
+.report-card p {
+    color: #526477;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+    .finora-navbar,
+    .navbar {
+        flex-direction: column;
+    }
+
+    .finora-nav,
+    .navbar nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .finora-hero,
+    .finora-about {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .finora-hero {
+        padding: 50px 6%;
+    }
+
+    .hero-content h1,
+    .hero-text h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .feature-grid,
+    .why-grid,
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .finora-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .preview-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .finora-nav,
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .login-box {
+        padding: 28px 22px;
+    }
+
+    .dashboard-container,
+    .page-container,
+    .expense-container,
+    .income-container,
+    .budget-container,
+    .category-container,
+    .reports-container {
+        padding: 25px 5%;
+    }
+
+    .dashboard-container table,
+    #expenseList table,
+    #incomeList table,
+    #budgetList table,
+    #categoryList table,
+    #reportResult table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .finora-cta {
+        margin: 25px 5%;
+    }
+
+}
+
+
+
+/* ==========================================
+   COMMON DASHBOARD
+========================================== */
+
+.dashboard-container {
+    padding: 40px 7%;
+}
+
+.dashboard-container h1 {
+    color: #092b43;
+    margin-bottom: 10px;
+}
+
+.dashboard-container > p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 30px 0 40px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e2eee9;
+    box-shadow: 0 3px 12px rgba(9,43,67,0.05);
+}
+
+.dashboard-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h2 {
+    color: #07945e;
+    font-size: 25px;
+}
+
+
+/* ==========================================
+   COMMON MODULE PAGE STYLING
+   Expense / Income / Budget / Category / Reports
+========================================== */
+
+.page-container,
+.expense-container,
+.income-container,
+.budget-container,
+.category-container,
+.reports-container {
+    padding: 40px 7%;
+    min-height: 75vh;
+}
+
+.page-container h1,
+.expense-container h1,
+.income-container h1,
+.budget-container h1,
+.category-container h1,
+.reports-container h1 {
+    color: #092b43;
+    margin-bottom: 12px;
+}
+
+.page-container > p,
+.expense-container > p,
+.income-container > p,
+.budget-container > p,
+.category-container > p,
+.reports-container > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.content-card,
+.form-card,
+.table-card {
+    background: white;
+    padding: 25px;
+    margin: 22px 0;
+    border: 1px solid #e2eee9;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(9,43,67,0.05);
+}
+
+
+/* ==========================================
+   EXPENSE FORM
+========================================== */
+
+#expenseForm,
+#incomeForm,
+#budgetForm,
+#categoryForm {
+    margin-top: 20px;
+}
+
+#expenseForm input,
+#expenseForm select,
+#incomeForm input,
+#incomeForm select,
+#budgetForm input,
+#budgetForm select,
+#categoryForm input,
+#categoryForm select,
+#categoryForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+    margin-bottom: 14px;
+}
+
+#expenseForm input:focus,
+#expenseForm select:focus,
+#incomeForm input:focus,
+#incomeForm select:focus,
+#budgetForm input:focus,
+#budgetForm select:focus,
+#categoryForm input:focus,
+#categoryForm select:focus {
+    outline: none;
+    border-color: #07945e;
+}
+
+#expenseMessage,
+#incomeMessage,
+#budgetMessage,
+#categoryMessage,
+#reportMessage {
+    text-align: center;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   COMMON BUTTONS
+========================================== */
+
+button,
+input[type="submit"] {
+    cursor: pointer;
+}
+
+.action-btn,
+.submit-btn {
+    background: #07945e;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.action-btn:hover,
+.submit-btn:hover {
+    background: #06764c;
+}
+
+.delete-btn,
+#expenseList button,
+#incomeList button,
+#budgetList button,
+#categoryList button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+}
+
+.delete-btn:hover,
+#expenseList button:hover,
+#incomeList button:hover,
+#budgetList button:hover,
+#categoryList button:hover {
+    background: #b91c1c;
+}
+
+
+/* ==========================================
+   TABLES
+========================================== */
+
+.dashboard-container table,
+#expenseList table,
+#incomeList table,
+#budgetList table,
+#categoryList table,
+#reportResult table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dashboard-container th,
+.dashboard-container td,
+#expenseList th,
+#expenseList td,
+#incomeList th,
+#incomeList td,
+#budgetList th,
+#budgetList td,
+#categoryList th,
+#categoryList td,
+#reportResult th,
+#reportResult td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard-container th,
+#expenseList th,
+#incomeList th,
+#budgetList th,
+#categoryList th,
+#reportResult th {
+    background: #eaf5ef;
+    color: #092b43;
+}
+
+
+/* ==========================================
+   REPORTS AND ANALYTICS
+========================================== */
+
+.report-card {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    border: 1px solid #e2eee9;
+    box-shadow: 0 4px 15px rgba(9,43,67,0.05);
+}
+
+.report-card h3 {
+    color: #092b43;
+    margin-bottom: 12px;
+}
+
+.report-card p {
+    color: #526477;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+    .finora-navbar,
+    .navbar {
+        flex-direction: column;
+    }
+
+    .finora-nav,
+    .navbar nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .finora-hero,
+    .finora-about {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .finora-hero {
+        padding: 50px 6%;
+    }
+
+    .hero-content h1,
+    .hero-text h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .feature-grid,
+    .why-grid,
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .finora-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .preview-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .finora-nav,
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .login-box {
+        padding: 28px 22px;
+    }
+
+    .dashboard-container,
+    .page-container,
+    .expense-container,
+    .income-container,
+    .budget-container,
+    .category-container,
+    .reports-container {
+        padding: 25px 5%;
+    }
+
+    .dashboard-container table,
+    #expenseList table,
+    #incomeList table,
+    #budgetList table,
+    #categoryList table,
+    #reportResult table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .finora-cta {
+        margin: 25px 5%;
+    }
+
+}
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #64748b;
+    font-size: 17px;
+    padding: 5px;
+}
