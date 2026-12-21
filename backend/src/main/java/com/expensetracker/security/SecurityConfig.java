@@ -67,7 +67,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/",
-                                "/intex.html",
+                                "/index.html",
                                 "/login.html",
                                 "/register.html",
                                 "/dashboard.html",

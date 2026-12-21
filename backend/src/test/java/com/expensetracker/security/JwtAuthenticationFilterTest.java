@@ -160,7 +160,7 @@ class JwtAuthenticationFilterTest {
 
         List<String> publicUrls = List.of(
                 "/",
-                "/intex.html",
+                "/index.html",
                 "/login.html",
                 "/register.html",
                 "/api/auth/login",

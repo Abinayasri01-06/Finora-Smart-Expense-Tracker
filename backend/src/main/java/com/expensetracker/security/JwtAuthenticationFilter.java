@@ -36,7 +36,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String path = request.getServletPath();
 
         return path.equals("/")
-                || path.equals("/intex.html")
+                || path.equals("/index.html")
                 || path.equals("/login.html")
                 || path.equals("/register.html")
                 || path.equals("/dashboard.html")
